@@ -11,12 +11,12 @@ For different tasks:
 
   ```python move_main.py config_move.yaml```
 
-  ```python flip_main.py config_flip.yaml```
+  ```python bitflip_main.py config_bitflip.yaml```
 
 
 # Reproduction
 
-We use bitflip as an example. Other tasks are little different. After running, a directory named ```results/``` will be created at the repo root.  
+We use bitflip as an example. Other tasks are slightly different. After running, a directory named ```results/``` will be created at the repo root.  
 ## What you’ll see in ```results/```
 
 ```
