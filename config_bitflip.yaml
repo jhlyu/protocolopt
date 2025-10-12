@@ -7,23 +7,23 @@ simulation_params:
   beta: 1.0                  # 1 / kBT
 
 training_params:
-  alpha: 4.0
-  alpha_1: 2.0
-  alpha_2: 2.0
-  learning_rate: .01
-  batch_size: 10000
-  training_iterations: 400
+  alpha: 1.0
+  alpha_1: 0.0
+  alpha_2: 0.1
+  learning_rate: 0.1
+  batch_size: 5000
+  training_iterations: 200
 
 protocol_params:
-  num_coefficients: 16
+  num_coefficients: 10
 
-  a_endpoints: [5.0, 5.0]
+  a_endpoints: [10.0, 10.0]
   b_endpoints: [20.0, 20.0]
   c_endpoints: [0.0, 0.0]
 
-save_directory: "./results_8_10_target/"  
-'initilize_to_mc': True
-'use_work_target': True
+save_directory: "./results/"  
+'initilize_to_mc': False
+'use_work_target': False
 'use_adaptive_lr': True
 
 report_frequency: 10

@@ -3,12 +3,18 @@ import gc
 import os
 import json
 import numpy as np
-import opt_kyle as opt
+import opt
 import yaml
 import math
 import argparse
 import shutil
 import subprocess
+from datetime import datetime
+from torch.optim.lr_scheduler import StepLR
+
+
+timestamp = datetime.now().strftime("%m%d_%H%M%S")
+
 
 parser = argparse.ArgumentParser(description='Run memory test on MPS tensors.')
 parser.add_argument('config', type=str, default='config.yaml', help='Path to the configuration file.')
@@ -21,7 +27,7 @@ with open(args.config, "r") as f:
 simulation_params = config["simulation_params"]
 protocol_params = config["protocol_params"]
 training_params = config["training_params"]
-save_dir = config['save_directory'] 
+save_dir = os.path.join(config['save_directory'], timestamp)+ '/'
 initilize_to_mc = config['initilize_to_mc']
 simulation_params['noise_sigma'] = math.sqrt(2  / simulation_params['beta'])  # od Einstein relation
 
@@ -59,16 +65,15 @@ if os.path.exists(save_dir + 'work_checkpoint.pt'):
     print("Loaded alist from checkpoint.")
 
     optimizer_a = torch.optim.Adam([protocol_params['a_list']], lr=training_params['learning_rate'])
-    
+    scheduler_a = StepLR(optimizer_a, step_size=50, gamma=1.0)
+
     optimizer_a.load_state_dict(checkpoint['optimizer_a_dict'])
     print("Loaded optimizer states.")
 else:
     protocol_params['a_list'] = torch.zeros(protocol_params['num_coefficients'], device=torch_device, requires_grad=True)
-    if initilize_to_mc:
-        analytic_k = torch.pi**2 * simulation_params['mass'] / (simulation_params['dt']*simulation_params['num_steps'])
-        protocol_params['b_list'].data[:] = torch.tensor( [-analytic_k / 2 for i in range(protocol_params['num_coefficients'])] )
-
     optimizer_a = torch.optim.Adam([protocol_params['a_list']], lr=training_params['learning_rate'])
+    scheduler_a = StepLR(optimizer_a, step_size=50, gamma=1.0)
+
     print("Initialized new alist and.")
 
 array_kwargs = {'dtype': torch.float32, 'device': torch_device}
@@ -130,11 +135,14 @@ for step in range(training_params['training_iterations']):
     a_list_history.append(protocol_params['a_list'].detach().cpu().clone().tolist())
     
     optimizer_a.step()
+    scheduler_a.step()
 
     total_iterations = len(mean_distance_list)
     if step % config['report_frequency'] == 0:
         print(f"Step {step}: a = {protocol_params['a_list']}, x = {distance_loss}, work = {work_mean}, total loss = {total_loss}")
 
+        for param_group in optimizer_a.param_groups:
+            print("Current LR (a):", param_group['lr'])
     #check to see if we want to plot or checkpoint this iteration
     checkpoint_boolean = total_iterations % config['checkpoint_frequency'] == 0 or step == training_params['training_iterations'] - 1 or total_iterations == 1
     plot_boolean = total_iterations % config['plot_frequency'] == 0 or step == training_params['training_iterations'] - 1 or total_iterations == 1
@@ -170,5 +178,5 @@ for step in range(training_params['training_iterations']):
 
         if plot_boolean:
             print(f"Plotting checkpoint at step {step}, total_iter {total_iterations}")
-            res = subprocess.call(['python', 'moving_plot.py', save_dir])
+            res = subprocess.call(['python', 'move_plot.py', save_dir])
             print("Checkpoint plotted.")

@@ -15,7 +15,7 @@ import os
 import json
 import math
 import yaml
-import opt_kyle as erase
+import opt as erase
 import argparse
 
 torch_device = torch.device('cuda' if torch.cuda.is_available() else 'mps')

@@ -11,7 +11,7 @@ training_params:
   alpha_2: 0.5
   learning_rate: 0.01
   batch_size: 8000
-  training_iterations: 1500
+  training_iterations: 600
 
 protocol_params:
   num_coefficients: 10
@@ -20,7 +20,7 @@ protocol_params:
   b_endpoints: [0.0, 0.0]
   c_endpoints: [0.0, 0.0]
 
-save_directory: "./results/move/"  
+save_directory: "./results/move_1_0.5/"  
 'initilize_to_mc': False
 
 report_frequency: 10
