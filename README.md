@@ -107,5 +107,16 @@ def plot_all():
 | `phase_animation_plot()` *(optional)*    | Creates an animation of phase-space evolution. Useful for presentations.                       |
 | `position_animation_plot()` *(optional)* | Generates an animation of position trajectories over time (slow).                                     |
 
+# Citation
 
+If you use this work, please cite:
+
+```
+@article{lyu2025optimal,
+  title={Optimal Computation from Fluctuation Responses},
+  author={Lyu, Jinghao and Ray, Kyle J and Crutchfield, James P},
+  journal={arXiv preprint arXiv:2510.03900},
+  year={2025}
+}
+```
 
