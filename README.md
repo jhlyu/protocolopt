@@ -1,8 +1,10 @@
-# Thermodynamic Protocol Optimization
-This repository implements machine-learning-based optimization of nonequilibrium protocols for bit erasure and bit flip operations. It combines stochastic thermodynamics and gradient-based learning using PyTorch.
+# Computation Protocol Optimization
+This repository implements machine-learning-based optimization of computation protocols for bit erasure and bit flip operations. It is based on stochastic thermodynamics and gradient-based learning using PyTorch.
 
 # Requirments
-PyTorch, NumPy, PyYAML, Matplotlib
+PyTorch (with CUDA or MPS backend) , NumPy, PyYAML, Matplotlib
+
+
 # Qucik Start
 
 For different tasks:
@@ -16,12 +18,12 @@ For different tasks:
 
 # Reproduction
 
-We use bitflip as an example. Other tasks are slightly different. After running, a directory named ```results/``` will be created at the repo root.  
+We use bitflip as an example. Other tasks are little different. After running, a directory named ```results/``` will be created at the repo root.  
 ## What you’ll see in ```results/```
 
 ```
 results/
-    ├── checkpoint_00001/           # Early training snapshot
+    ├── checkpoint_00001/           # Early training snapshot (can ignore)
     ├── checkpoint_00100/
     ├── checkpoint_00200/
     ├── checkpoint_00300/
@@ -36,7 +38,7 @@ results/
 
 ## Configuration
 
-In ```config_flip.yaml```, you'll see
+In ```config_bitflip.yaml```, you'll see
 
 `simulation_params:`
 
@@ -44,7 +46,7 @@ In ```config_flip.yaml```, you'll see
 | ----------- | ----------------------------------------- | ------- |
 | `dt`        | Time step size for integration            | `0.001` |
 | `num_steps` | Number of simulation steps per trajectory | `1000`  |
-| `gamma`     | Friction coefficient                      | `0.1`   |
+| `gamma`     | Damping coefficient                       | `0.1`   |
 | `mass`      | Particle mass                             | `1.0`   |
 | `beta`      | Inverse temperature ( \beta = 1 / k_B T ) | `1.0`   |
 
@@ -52,7 +54,7 @@ In ```config_flip.yaml```, you'll see
 | Parameter             | Description                                 | Default |
 | --------------------- | ------------------------------------------- | ------- |
 | `alpha`               | $\alpha_1$   | `1.0`   |
-| `alpha_1`             | Variance penalties not used in bitflip  | `0.0`   |
+| `alpha_1`             | Variance penalties not used in the paper  | `0.0`   |
 | `alpha_2`             | $\alpha_W$| `0.1`   |
 | `learning_rate`       | Initial learning rate                       | `0.1`   |
 | `batch_size`          | Number of trajectories per training batch   | `5000`  |
@@ -99,24 +101,13 @@ def plot_all():
 | Function                                 | Description                                                                                    |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `protocol_plot()`                        | Plots the optimized control parameters ( a_t, b_t ) as functions of time.                 |
-| `loss_plot()`                            | Displays training loss curves, including mean, work, var, and work components over iterations.    |
-| `position_traj_plot()`                   | Visualizes representative x trajectories sampled during validation.         |
-| `phase_traj_plot()`                      | Visualizes representative x,v trajectories sampled during validation.            |
-| `initial_final_distribution_plot()`      | Compares probability distributions before and after the optimized protocol. |
-| `work_distribution_plot()` *(optional)*  | Shows the work histogram across sampled trajectories. Uncomment in code to enable.             |
-| `phase_animation_plot()` *(optional)*    | Creates an animation of phase-space evolution. Useful for presentations.                       |
+| `loss_plot()`                            | Plots training loss curves, including mean, work, var, and work components over iterations.    |
+| `position_traj_plot()`                   | Plots representative x trajectories sampled during validation.         |
+| `phase_traj_plot()`                      | Plots representative x,v trajectories sampled during validation.            |
+| `initial_final_distribution_plot()`      | Plots probability distributions before and after the optimized protocol. |
+| `work_distribution_plot()` *(optional)*  | Plots the work histogram across sampled trajectories. Uncomment in code to enable.             |
+| `phase_animation_plot()` *(optional)*    | Generate an animation of phase-space evolution. Useful for presentations.                       |
 | `position_animation_plot()` *(optional)* | Generates an animation of position trajectories over time (slow).                                     |
 
-# Citation
 
-If you use this work, please cite:
-
-```
-@article{lyu2025optimal,
-  title={Optimal Computation from Fluctuation Responses},
-  author={Lyu, Jinghao and Ray, Kyle J and Crutchfield, James P},
-  journal={arXiv preprint arXiv:2510.03900},
-  year={2025}
-}
-```
 
